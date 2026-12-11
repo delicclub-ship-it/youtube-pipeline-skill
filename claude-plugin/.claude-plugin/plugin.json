@@ -1,0 +1,23 @@
+{
+  "name": "yt-pipeline",
+  "description": "YouTube 長片量產流水線（AI 草稿 + 人手把關）：從腳本撰寫、機械與語意審核、定稿鎖定、NotebookLM 簡報、AI 動畫、Whisper SRT 對稿校正到 FFmpeg 自動剪輯組裝。",
+  "version": "1.0.0",
+  "author": {
+    "name": "delicclub-ship-it",
+    "url": "https://delicclub.ai"
+  },
+  "homepage": "https://delicclub.ai",
+  "license": "MIT",
+  "keywords": [
+    "youtube",
+    "video-pipeline",
+    "content-production",
+    "notebooklm",
+    "whisper",
+    "srt",
+    "ffmpeg",
+    "auto-edit",
+    "claude-code",
+    "skill"
+  ]
+}

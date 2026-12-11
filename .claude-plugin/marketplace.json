@@ -1,0 +1,23 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "youtube-pipeline-skill",
+  "version": "1.0.0",
+  "description": "端對端 YouTube 長片量產流水線技能包：從選題腳本、雙層審核、定稿閘、NotebookLM 分段簡報、AI 圖生動畫、Whisper 字幕對稿校正到 FFmpeg 自動剪輯組裝。",
+  "owner": {
+    "name": "delicclub-ship-it",
+    "url": "https://delicclub.ai"
+  },
+  "plugins": [
+    {
+      "name": "yt-pipeline",
+      "description": "YouTube 長片量產流水線（AI 草稿 + 人手把關）：內建 Phase 0 頻道初始化訪談、可配置品牌規則、雙層腳本審核、NotebookLM 簡報生成、AtlasCloud 圖生動畫、Whisper SRT 對稿校正與 FFmpeg 自動組裝。",
+      "version": "1.0.0",
+      "author": {
+        "name": "delicclub-ship-it",
+        "url": "https://delicclub.ai"
+      },
+      "source": "./claude-plugin",
+      "category": "productivity"
+    }
+  ]
+}

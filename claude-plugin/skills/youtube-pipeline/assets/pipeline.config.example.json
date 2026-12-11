@@ -1,0 +1,73 @@
+{
+  "channel": {
+    "name": "My YouTube Channel",
+    "author": "Creator Name",
+    "audience": "對深度知識與實戰方法感興趣的觀眾",
+    "personas": {
+      "hook_and_close": "溫暖真誠的對話夥伴，直接切入場景與共鳴",
+      "body": "清晰理性、結構分明的資深導師"
+    },
+    "closing_slogans": [
+      "可選結尾口號 A（系統/方法類主題）",
+      "可選結尾口號 B（觀點/故事類主題）"
+    ]
+  },
+  "workspaces_dir": "episodes",
+  "languages": ["zh-Hant"],
+  "default_language": "zh-Hant",
+  "script": {
+    "word_count_min": 2500,
+    "word_count_max": 4500,
+    "tts_markers": ["<#0.15#>", "<#0.3#>", "<#0.4#>", "<#0.5#>"],
+    "tts_marker_min": 60,
+    "tts_marker_max": 160,
+    "forbidden_words": [],
+    "forbidden_chars_in_tts": ["：", "—"],
+    "min_book_references": 0
+  },
+  "deck": {
+    "language": "zh_Hant",
+    "format": "presenter",
+    "visual_style": "Clean editorial illustration style. Warm muted palette, soft paper texture, clear visual metaphors, minimal text (titles and keywords only), no cluttered tables or dense paragraphs.",
+    "scene_rules": "Slide 1 is the title cover. Follow the provided scene brief strictly in order, one scene per slide. Prioritize visual storytelling over bullet lists."
+  },
+  "watermark": {
+    "text": "",
+    "opacity": 0.62,
+    "size_ratio": 26,
+    "margin_ratio": 60,
+    "font": ""
+  },
+  "animation": {
+    "provider": "atlascloud",
+    "model": "bytedance/seedance-2.0-mini/image-to-video",
+    "resolution": "720p",
+    "duration": 5,
+    "stretch_target_sec": 10.0,
+    "max_price_per_sec": 0.02,
+    "audio": false,
+    "watermark": false
+  },
+  "srt": {
+    "whisper_model": "large-v3",
+    "language_codes": {
+      "zh-Hant": "zh",
+      "zh-Hans": "zh",
+      "cantonese": "yue",
+      "mandarin": "zh",
+      "en": "en"
+    },
+    "initial_prompts": {
+      "zh-Hant": "以下是繁體中文的 YouTube 影片口播文稿，請保留正確標點與自然斷句。",
+      "zh-Hans": "以下是简体中文的 YouTube 视频口播文稿，请保留正确标点与自然断句。",
+      "cantonese": "以下是繁體中文的粵語口播文稿，保留粵語口語字詞與自然斷句。",
+      "mandarin": "以下是简体中文的普通话口播文稿，请保留正确标点与自然断句。",
+      "en": "This is a YouTube video narration transcript with natural punctuation."
+    }
+  },
+  "auto_edit": {
+    "resolution": "1920x1080",
+    "fps": 30,
+    "burn_subtitles": false
+  }
+}
