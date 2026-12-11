@@ -91,17 +91,43 @@ cp -r youtube-pipeline-skill/claude-plugin/skills/youtube-pipeline ~/.claude/ski
 2. 輸入 **`/yt-pipeline:episode ep01`** 建立第一集 workspace，並依序推進各個階段。
 3. 隨時可執行 **`/yt-pipeline:audit episodes/ep01-*.md`** 進行機械與語意雙層審核。
 
-## 環境依賴（按需安裝）
+## 前置準備：需要先安裝的 Skills 與應用程式
 
-並非所有階段都需要一次裝齊，只安裝你會用到的工具即可：
+### 1. 前置 Skills
 
-| 階段 | 需求工具 / 環境變數 |
-|---|---|
-| Phase 1–2（腳本與審核） | Python 3.10+（零外部依賴） |
-| Phase 3（NotebookLM 簡報與浮水印） | `notebooklm` CLI、`pdftoppm`（poppler）、Python `Pillow` |
-| Phase 4（SRT 轉錄與對稿校正） | `stable-ts`（Whisper）建議獨立 venv |
-| Phase 4.5（AI 動畫與拉長） | 環境變數 `ATLASCLOUD_API_KEY`、`ffmpeg` / `ffprobe` |
-| Phase 5（自動剪輯組裝） | `ffmpeg` / `ffprobe`（若要 `--burn-subtitles` 需支援 `libass`） |
+- **強制前置 Skill：無。** 本 `youtube-pipeline` 為 **Self-Contained（獨立開箱即用）** 技能包，安裝後即可直接執行 Phase 0 至 Phase 5 全流程。
+- **推薦搭配的擴展 Skills（按需安裝，非必須）**：
+  - **知識庫／選題研究（Phase 1 之前）**：[`delicclub-ship-it/llm-wiki-skill`](https://github.com/delicclub-ship-it/llm-wiki-skill) — 將書籍筆記與研究資料沉澱為結構化 Wiki，讓 Phase 1 寫腳本時能直接引用。
+    ```bash
+    claude plugin marketplace add delicclub-ship-it/llm-wiki-skill
+    claude plugin install wiki@llm-wiki-skill
+    ```
+  - **成片進度條／動態包裝（Phase 5 之後）**：[`heygen-com/hyperframes`](https://github.com/heygen-com/hyperframes) — 若想在 `master.mp4` 之上疊加章節進度條、動態片頭或圖形卡片。
+
+### 2. 需要安裝的應用程式、CLI 與帳號（按階段）
+
+不需要一次全部裝齊，可依實際會跑到的階段按需安裝：
+
+| 階段 | 需要的應用 / CLI / 帳號 | 用途 | 安裝參考（macOS） |
+|---|---|---|---|
+| **基礎必備** | **Claude Code**（或支援 Agent Skills 的 AI 代理） | 執行本技能與斜線指令 | `npm i -g @anthropic-ai/claude-code` |
+| **基礎必備** | **Git** + **Python 3.10+** | 版本控制、定稿鎖定與核心腳本 | `brew install git python` |
+| **Phase 3**（簡報出圖） | **NotebookLM CLI** + Google 帳號 | 自動分段生成簡報 PDF/PPTX | `pip install notebooklm-py` 後執行 `notebooklm login` |
+| **Phase 3**（圖片與浮水印） | **Poppler (`pdftoppm`)** + Python **Pillow** | 將 PDF 轉為 PNG 並加右下角浮水印 | `brew install poppler && pip install pillow` |
+| **Phase 4**（配音） | **配音工具／TTS 服務**（如 MiniMax、ElevenLabs 或真人錄音） | 產出旁白音檔 `audio-{lang}.mp3` | 手動匯出放入 `<id>-deck-artifacts/` |
+| **Phase 4**（字幕） | **Whisper (`stable-ts`)**（建議獨立 venv） | 自動語音轉錄並對齊定稿 SRT | `python3 -m venv .venv-srt && source .venv-srt/bin/activate && pip install stable-ts` |
+| **Phase 4.5**（AI 動畫） | **AtlasCloud 帳號**（`ATLASCLOUD_API_KEY`） | 呼叫圖生影片模型將 Slide 轉為 5s 動畫 | `export ATLASCLOUD_API_KEY="apikey-..."` |
+| **Phase 4.5 & 5**（拉長與剪輯） | **FFmpeg & FFprobe** | 動畫 2x 慢速拉長與自動組裝 `master.mp4` | `brew install ffmpeg`（若要 `--burn-subtitles` 硬燒字幕，需含 `libass` 的 FFmpeg 版本） |
+| **Phase 5 後（可選）** | **剪輯軟體**（剪映 / CapCut、DaVinci Resolve、Premiere Pro） | 為乾淨版 `master.mp4` 疊加自訂字幕樣式、BGM 或片頭片尾 | 依個人習慣選用 |
+
+### 快速一鍵檢查環境（macOS）
+
+```bash
+# 檢查基礎工具是否已就緒
+for cmd in git python3 ffmpeg ffprobe pdftoppm notebooklm; do
+  command -v "$cmd" >/dev/null && echo "OK: $cmd" || echo "MISSING: $cmd"
+done
+```
 
 ## 作者與致謝
 

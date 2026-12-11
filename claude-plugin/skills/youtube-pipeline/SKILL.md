@@ -107,12 +107,19 @@ Read the matching reference file only when executing that phase:
 | `scripts/generate-cut-plan.py` | Maps `yt-final`, `slide-map`, and `srt` into a time-coded `cut-plan-{lang}.json` |
 | `scripts/auto-edit-video.py` | Renders `master-{lang}.mp4` from `cut-plan-{lang}.json` via FFmpeg |
 
-## Prerequisites
+## Prerequisites (Skills, Apps & CLI)
 
-| Tool / Env | Required For |
-|---|---|
-| Python 3.10+ (`Pillow`, `pyyaml` optional) | Core scripts & watermarking |
-| `notebooklm` CLI (authenticated) + `pdftoppm` (`poppler`) | Phase 3 slide deck generation |
-| `stable-ts` (Whisper) in dedicated venv | Phase 4 SRT transcription |
-| `ATLASCLOUD_API_KEY` env var | Phase 4.5 slide animation |
-| `ffmpeg` & `ffprobe` (`libass` build if burning subtitles) | Phase 4.5 stretching & Phase 5 auto-edit |
+- **Required prerequisite skills**: None (this skill is self-contained).
+- **Optional companion skills**:
+  - `delicclub-ship-it/llm-wiki-skill` — maintain a persistent research Wiki to feed Phase 1 scripting.
+  - `heygen-com/hyperframes` — add chapter progress bars or motion overlays on top of `master-{lang}.mp4`.
+
+| Tool / App / Env | Required For | Install Hint (macOS) |
+|---|---|---|
+| Git + Python 3.10+ (`Pillow` for watermark) | Core scripts & watermarking | `brew install git python && pip install pillow` |
+| `notebooklm` CLI (logged in) + `pdftoppm` (`poppler`) | Phase 3 slide deck generation | `pip install notebooklm-py && brew install poppler` |
+| Voiceover app / TTS (e.g., MiniMax, ElevenLabs, or mic) | Phase 4 `audio-{lang}.mp3` | Creator exports manually into deck-artifacts |
+| `stable-ts` (Whisper) in dedicated `.venv-srt` | Phase 4 SRT transcription | `python3 -m venv .venv-srt && pip install stable-ts` |
+| AtlasCloud account + `ATLASCLOUD_API_KEY` env var | Phase 4.5 slide animation | `export ATLASCLOUD_API_KEY="apikey-..."` |
+| `ffmpeg` & `ffprobe` (`libass` build for `--burn-subtitles`) | Phase 4.5 stretching & Phase 5 auto-edit | `brew install ffmpeg` |
+| Optional NLE (CapCut / DaVinci Resolve / Premiere) | Post-master styling, BGM, custom subtitles | Optional |
