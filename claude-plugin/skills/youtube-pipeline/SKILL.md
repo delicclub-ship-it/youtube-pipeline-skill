@@ -22,7 +22,7 @@ When `pipeline.config.json` does not exist in the project root, ask 5 concise qu
 4. Slide visual style prompt and optional bottom-right watermark text.
 5. Workspace directory path (default `episodes/`).
 
-Generate `pipeline.config.json` from `assets/pipeline.config.example.json`, create the workspaces directory, and offer to scaffold the first episode from `assets/episode-workspace.template.md`.
+Generate `pipeline.config.json` from `assets/pipeline.config.example.json`, optionally copy `assets/STYLE.example.md` to `STYLE.md` (your channel's replaceable visual style pack — automatically picked up by Phase 3 & Phase 4.5), create the workspaces directory, and offer to scaffold the first episode from `assets/episode-workspace.template.md`.
 
 ## Pipeline Map
 
@@ -92,6 +92,7 @@ Read the matching reference file only when executing that phase:
 
 | Script | Purpose |
 |---|---|
+| `scripts/setup.sh` | One-command environment check (`check`) & on-demand dependency installer (`deps core\|deck\|srt\|all`) |
 | `scripts/_config.py` | Shared loader for `pipeline.config.json` and workspace path resolution |
 | `scripts/audit-script.py` | Mechanical script audit (TTS markers, forbidden words, length, script consistency) |
 | `scripts/check-script-locked.py` | Enforces `status: script-final` / `all_done` gate before downstream steps |
@@ -112,6 +113,7 @@ Read the matching reference file only when executing that phase:
 - **Required prerequisite skills**: None (this skill is self-contained).
 - **Optional companion skills**:
   - `delicclub-ship-it/llm-wiki-skill` — maintain a persistent research Wiki to feed Phase 1 scripting.
+  - `lemomo-ai/lemo-opuscar` — 99 code-rendered film styles as an optional zero-video-API visual alternative to Phase 3/4.5.
   - `heygen-com/hyperframes` — add chapter progress bars or motion overlays on top of `master-{lang}.mp4`.
 
 | Tool / App / Env | Required For | Install Hint (macOS) |

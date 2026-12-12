@@ -24,6 +24,7 @@ youtube-pipeline-skill/
             ├── SKILL.md                        # 核心技能規範、6 道人手閘門與腳本速查
             ├── assets/
             │   ├── pipeline.config.example.json
+            │   ├── STYLE.example.md            # 可替換的頻道視覺風格包範本
             │   └── episode-workspace.template.md
             ├── references/
             │   ├── pipeline-phases.md          # Phase 1–5 完整執行指引與 DoD
@@ -33,6 +34,7 @@ youtube-pipeline-skill/
             │   ├── animation-sop.md            # AtlasCloud 圖生動畫 + 2x 拉長 SOP
             │   └── auto-edit-sop.md            # slide-map → cut-plan → FFmpeg 自動組裝
             └── scripts/
+                ├── setup.sh                    # 一鍵環境檢查與按需依賴安裝
                 ├── _config.py                  # 零依賴共用配置與 workspace 定位模組
                 ├── audit-script.py             # 配置驅動機械審核（TTS 標記/禁字/字數/繁簡）
                 ├── check-script-locked.py      # 定稿鎖定閘門（status: script-final）
@@ -85,6 +87,29 @@ cp -r youtube-pipeline-skill/claude-plugin/skills/youtube-pipeline ~/.claude/ski
 
 若只想在單一專案內使用，將 `claude-plugin/skills/youtube-pipeline` 複製到該專案的 `.claude/skills/youtube-pipeline` 即可。
 
+### 更新與解除安裝
+
+更新至最新版本後重開 Claude Code：
+
+```bash
+claude plugin marketplace update youtube-pipeline-skill && claude plugin update yt-pipeline@youtube-pipeline-skill
+```
+
+若想自動更新：在 Claude Code 內輸入 `/plugin` → 開啟 **Marketplaces** → 選擇 **youtube-pipeline-skill** → 開啟 **Enable auto-update**。
+
+解除安裝（你專案內的 `pipeline.config.json`、`STYLE.md` 與 `episodes/` 不會被刪除）：
+
+```bash
+claude plugin uninstall yt-pipeline@youtube-pipeline-skill
+```
+
+## 開始前預期（Before You Start）
+
+- **單集耗時**：完整跑完 Phase 1–5 約 45–90 分鐘（主要時間花在 NotebookLM 等待、創作者審稿與動畫渲染；若只做到腳本＋定稿約 10–15 分鐘）。
+- **版本建議**：Python 3.10+、FFmpeg 7+、Git。
+- **自訂視覺風格（`STYLE.md`）**：可將 `assets/STYLE.example.md` 複製到專案根目錄並命名為 `STYLE.md`，自由定義色盤、畫風、人物規範與動態邊界；`run-deck-pipeline.sh` 與 Phase 4.5 會自動讀取它，隨時替換即可切換頻道風格。
+- **可選視覺路線**：除內建的「NotebookLM 出圖 + AtlasCloud 圖生動畫」外，也可搭配 [`lemomo-ai/lemo-opuscar`](https://github.com/lemomo-ai/lemo-opuscar) 走純代碼製片路線（免影片生成 API 費用）。
+
 ## 快速上手
 
 1. 安裝完成後重開 Claude Code session，輸入 **`/yt-pipeline:init`**（或直接說「幫我初始化 YouTube 頻道流水線」），回答 5 題訪談即可自動建立 `pipeline.config.json` 與 `episodes/` 目錄。
@@ -101,6 +126,11 @@ cp -r youtube-pipeline-skill/claude-plugin/skills/youtube-pipeline ~/.claude/ski
     ```bash
     claude plugin marketplace add delicclub-ship-it/llm-wiki-skill
     claude plugin install wiki@llm-wiki-skill
+    ```
+  - **純代碼風格製片（Phase 3 / 4.5 可選替代路線）**：[`lemomo-ai/lemo-opuscar`](https://github.com/lemomo-ai/lemo-opuscar) — 99 種純代碼渲染影片風格，適合想免去影片生成 API 費用或需要強烈風格化畫面的集數。
+    ```bash
+    claude plugin marketplace add lemomo-ai/lemo-opuscar
+    claude plugin install lemo-opuscar@lemolab
     ```
   - **成片進度條／動態包裝（Phase 5 之後）**：[`heygen-com/hyperframes`](https://github.com/heygen-com/hyperframes) — 若想在 `master.mp4` 之上疊加章節進度條、動態片頭或圖形卡片。
 
@@ -120,13 +150,16 @@ cp -r youtube-pipeline-skill/claude-plugin/skills/youtube-pipeline ~/.claude/ski
 | **Phase 4.5 & 5**（拉長與剪輯） | **FFmpeg & FFprobe** | 動畫 2x 慢速拉長與自動組裝 `master.mp4` | `brew install ffmpeg`（若要 `--burn-subtitles` 硬燒字幕，需含 `libass` 的 FFmpeg 版本） |
 | **Phase 5 後（可選）** | **剪輯軟體**（剪映 / CapCut、DaVinci Resolve、Premiere Pro） | 為乾淨版 `master.mp4` 疊加自訂字幕樣式、BGM 或片頭片尾 | 依個人習慣選用 |
 
-### 快速一鍵檢查環境（macOS）
+### 一鍵檢查與安裝依賴（`setup.sh`）
 
 ```bash
-# 檢查基礎工具是否已就緒
-for cmd in git python3 ffmpeg ffprobe pdftoppm notebooklm; do
-  command -v "$cmd" >/dev/null && echo "OK: $cmd" || echo "MISSING: $cmd"
-done
+# 檢查本機所有工具、Python 套件與環境變數狀態
+sh claude-plugin/skills/youtube-pipeline/scripts/setup.sh check
+
+# 按階段安裝 Python 依賴（core | deck | srt | all）
+sh claude-plugin/skills/youtube-pipeline/scripts/setup.sh deps core
+sh claude-plugin/skills/youtube-pipeline/scripts/setup.sh deps deck
+sh claude-plugin/skills/youtube-pipeline/scripts/setup.sh deps srt
 ```
 
 ## 作者與致謝

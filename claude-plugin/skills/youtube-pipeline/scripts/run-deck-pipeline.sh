@@ -39,26 +39,34 @@ done
 
 # Resolve workspace, config values, and lock gate via _config.py
 eval "$(python3 - "$SCRIPT_DIR" "$EPISODE_ID" "$LANG_ARG" <<'PY'
-import json, pathlib, shlex, sys
+import pathlib, re, shlex, sys
 sys.path.insert(0, sys.argv[1])
-from _config import load_config, resolve_deck_dir, resolve_workspace
+from _config import find_repo_root, load_config, resolve_deck_dir, resolve_workspace
 
 ep_id, lang_arg = sys.argv[2], sys.argv[3]
-cfg = load_config()
+root = find_repo_root()
+cfg = load_config(root)
 lang = lang_arg or cfg.get("default_language", "zh-Hant")
-ws = resolve_workspace(ep_id)
+ws = resolve_workspace(ep_id, root)
 if ws is None:
     print(f"echo 'ERROR: Workspace not found for {ep_id}' >&2; exit 1")
     sys.exit(0)
 deck_dir = resolve_deck_dir(ep_id, ws)
 deck_cfg = cfg.get("deck", {})
 wm_cfg = cfg.get("watermark", {})
+visual_style = deck_cfg.get("visual_style", "")
+# If project root defines STYLE.md with a `## Visual Prompt` section, prefer it
+style_md = root / "STYLE.md"
+if style_md.is_file():
+    m = re.search(r"##\s+Visual\s+Prompt\s*\n(.*?)(?=\n##\s+|\Z)", style_md.read_text(encoding="utf-8"), re.DOTALL | re.IGNORECASE)
+    if m and m.group(1).strip():
+        visual_style = m.group(1).strip()
 print(f"WORKSPACE={shlex.quote(str(ws))}")
 print(f"SOURCE_DECK_DIR={shlex.quote(str(deck_dir))}")
 print(f"SCRIPT_LANG={shlex.quote(lang)}")
 print(f"NLM_LANG={shlex.quote(deck_cfg.get('language', 'zh_Hant'))}")
 print(f"NLM_FORMAT={shlex.quote(deck_cfg.get('format', 'presenter'))}")
-print(f"VISUAL_STYLE={shlex.quote(deck_cfg.get('visual_style', ''))}")
+print(f"VISUAL_STYLE={shlex.quote(visual_style)}")
 print(f"SCENE_RULES={shlex.quote(deck_cfg.get('scene_rules', ''))}")
 print(f"WATERMARK_TEXT={shlex.quote(wm_cfg.get('text', ''))}")
 PY
