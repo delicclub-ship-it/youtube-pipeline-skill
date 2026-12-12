@@ -113,7 +113,7 @@ Read the matching reference file only when executing that phase:
 - **Required prerequisite skills**: None (this skill is self-contained).
 - **Optional companion skills**:
   - `delicclub-ship-it/llm-wiki-skill` — maintain a persistent research Wiki to feed Phase 1 scripting.
-  - `lemomo-ai/lemo-opuscar` — 99 code-rendered film styles as an optional zero-video-API visual alternative to Phase 3/4.5.
+  - `lemomo-ai/lemo-opuscar` — 99 code-rendered film styles, ideal for turning 30–60s highlights from your long-form episode into vertical IG Reels / YouTube Shorts (keep long-form episodes on the built-in NotebookLM + AtlasCloud path).
   - `heygen-com/hyperframes` — add chapter progress bars or motion overlays on top of `master-{lang}.mp4`.
 
 | Tool / App / Env | Required For | Install Hint (macOS) |

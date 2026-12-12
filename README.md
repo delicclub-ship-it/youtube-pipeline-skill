@@ -108,7 +108,7 @@ claude plugin uninstall yt-pipeline@youtube-pipeline-skill
 - **單集耗時**：完整跑完 Phase 1–5 約 45–90 分鐘（主要時間花在 NotebookLM 等待、創作者審稿與動畫渲染；若只做到腳本＋定稿約 10–15 分鐘）。
 - **版本建議**：Python 3.10+、FFmpeg 7+、Git。
 - **自訂視覺風格（`STYLE.md`）**：可將 `assets/STYLE.example.md` 複製到專案根目錄並命名為 `STYLE.md`，自由定義色盤、畫風、人物規範與動態邊界；`run-deck-pipeline.sh` 與 Phase 4.5 會自動讀取它，隨時替換即可切換頻道風格。
-- **可選視覺路線**：除內建的「NotebookLM 出圖 + AtlasCloud 圖生動畫」外，也可搭配 [`lemomo-ai/lemo-opuscar`](https://github.com/lemomo-ai/lemo-opuscar) 走純代碼製片路線（免影片生成 API 費用）。
+- **短片導流（Reels / Shorts）**：長片本身（10–15 分鐘）建議走內建的「NotebookLM 出圖 + AtlasCloud 微動」路線；若要把長片精華切片做成 **30–60 秒高風格化 IG Reels / YouTube Shorts**，推薦搭配 [`lemomo-ai/lemo-opuscar`](https://github.com/lemomo-ai/lemo-opuscar)（純代碼 9:16 豎屏製片）。
 
 ## 快速上手
 
@@ -127,7 +127,7 @@ claude plugin uninstall yt-pipeline@youtube-pipeline-skill
     claude plugin marketplace add delicclub-ship-it/llm-wiki-skill
     claude plugin install wiki@llm-wiki-skill
     ```
-  - **純代碼風格製片（Phase 3 / 4.5 可選替代路線）**：[`lemomo-ai/lemo-opuscar`](https://github.com/lemomo-ai/lemo-opuscar) — 99 種純代碼渲染影片風格，適合想免去影片生成 API 費用或需要強烈風格化畫面的集數。
+  - **IG Reels / YouTube Shorts 短片創作（長片切片導流）**：[`lemomo-ai/lemo-opuscar`](https://github.com/lemomo-ai/lemo-opuscar) — 99 種純代碼渲染影片風格，單支 30–60 秒剛好是它的最佳甜蜜點；非常適合把本流程產出的長片金句／核心觀點做成高質感 9:16 豎屏 Reels 與 Shorts（長片本身仍建議用內建 NotebookLM + AtlasCloud 路線）。
     ```bash
     claude plugin marketplace add lemomo-ai/lemo-opuscar
     claude plugin install lemo-opuscar@lemolab
